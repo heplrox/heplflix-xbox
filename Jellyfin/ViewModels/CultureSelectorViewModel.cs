@@ -23,6 +23,8 @@ namespace Jellyfin.ViewModels;
 /// behaviors throughout the application.</remarks>
 public class CultureSelectorViewModel : ObservableObject
 {
+    private CultureInfo _selectedCulture;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="CultureSelectorViewModel"/> class.
     /// </summary>
@@ -64,10 +66,10 @@ public class CultureSelectorViewModel : ObservableObject
     /// </summary>
     public CultureInfo SelectedCulture
     {
-        get => field;
+        get => _selectedCulture;
         set
         {
-            if (SetProperty(ref field, value))
+            if (SetProperty(ref _selectedCulture, value))
             {
                 if (SetCultureCommand.CanExecute(null))
                 {

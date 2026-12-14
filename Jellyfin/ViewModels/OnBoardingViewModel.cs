@@ -29,6 +29,7 @@ public sealed class OnBoardingViewModel : ObservableObject, IDisposable
     private string _serverUrl;
     private string _errorMessage;
     private bool _isInProgress;
+    private bool _discoveryInProgress;
     private ObservableCollection<string> _testedUris;
     private bool _disposed;
 
@@ -134,8 +135,8 @@ public sealed class OnBoardingViewModel : ObservableObject, IDisposable
     /// </summary>
     public bool DiscoveryInProgress
     {
-        get => field;
-        set => SetProperty(ref field, value);
+        get => _discoveryInProgress;
+        set => SetProperty(ref _discoveryInProgress, value);
     }
 
     private void ServerDiscoveryOnDiscoveryEnded()

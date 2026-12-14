@@ -41,6 +41,8 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
     private readonly INativePlayerBridge _nativePlayerBridge;
     private bool _isInProgress;
     private bool _displayDeprecationNotice;
+    private WebView2 _webView;
+    private FrameworkElement _nativeSurface;
     private WeakEventListener<JellyfinWebViewModel, object, CultureInfo> _weakPropertyChangedListener;
 
     /// <summary>
@@ -131,8 +133,8 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
     /// this property will update the internal reference to the web view.</remarks>
     public WebView2 WebView
     {
-        get => field;
-        set => SetProperty(ref field, value);
+        get => _webView;
+        set => SetProperty(ref _webView, value);
     }
 
     /// <summary>
@@ -140,8 +142,8 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
     /// </summary>
     public FrameworkElement NativeSurface
     {
-        get => field;
-        private set => SetProperty(ref field, value);
+        get => _nativeSurface;
+        private set => SetProperty(ref _nativeSurface, value);
     }
 
     private void OnNativeSurfaceChanged(object sender, FrameworkElement surface)
@@ -253,7 +255,7 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
 
     private async Task InitializeWebViewAndNavigateTo(Uri uri)
     {
-        async Task<bool> ValidateWebView(Exception ex = null)
+        bool ValidateWebView(Exception ex = null)
         {
             if (WebView?.CoreWebView2 == null || ex != null)
             {
@@ -271,13 +273,13 @@ public sealed class JellyfinWebViewModel : ObservableRecipient, IDisposable, IRe
         }
         catch (Exception e)
         {
-            if (!await ValidateWebView(e).ConfigureAwait(false))
+            if (!ValidateWebView(e))
             {
                 return;
             }
         }
 
-        if (!await ValidateWebView().ConfigureAwait(false))
+        if (!ValidateWebView())
         {
             return;
         }

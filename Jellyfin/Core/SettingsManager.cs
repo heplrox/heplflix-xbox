@@ -9,6 +9,7 @@ namespace Jellyfin.Core;
 /// </summary>
 public class SettingsManager : ISettingsManager
 {
+    private const string DefaultServer = "https://watch.heplflix.net";
     private string _containerSettings = "APPSETTINGS";
     private string _settingsServer = "SERVER";
     private string _settingsServerVersion = "SERVER_VERSION";
@@ -44,7 +45,7 @@ public class SettingsManager : ISettingsManager
     /// </summary>
     public string JellyfinServer
     {
-        get => GetProperty<string>(_settingsServer);
+        get => GetProperty(_settingsServer, DefaultServer);
         set => SetProperty(_settingsServer, value);
     }
 

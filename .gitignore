@@ -327,6 +327,10 @@ ASALocalRun/
 # MSBuild Binary and Structured Log
 *.binlog
 
+# Local signed release output
+/Jellyfin/distribution/
+/distribution/
+
 # NVidia Nsight GPU debugger configuration file
 *.nvuser
 

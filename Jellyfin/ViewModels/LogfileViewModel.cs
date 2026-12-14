@@ -12,6 +12,9 @@ namespace Jellyfin.ViewModels;
 public partial class LogfileViewModel : ObservableObject
 {
     private StorageFile _log;
+    private string _filename;
+    private DateTime _date;
+    private bool _isLatestLogfile;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="LogfileViewModel"/> class.
@@ -38,12 +41,12 @@ public partial class LogfileViewModel : ObservableObject
     /// <summary>
     /// Gets or sets the filename of the log file.
     /// </summary>
-    public string Filename { get => field; set => SetProperty(ref field, value); }
+    public string Filename { get => _filename; set => SetProperty(ref _filename, value); }
 
     /// <summary>
     /// Gets or sets the date of the log file.
     /// </summary>
-    public DateTime Date { get => field; set => SetProperty(ref field, value); }
+    public DateTime Date { get => _date; set => SetProperty(ref _date, value); }
 
     /// <summary>
     /// Gets the callback used for uploading the log file. This callback is intended to be invoked when the user initiates an upload action, allowing the application to handle the upload process accordingly.
@@ -58,7 +61,7 @@ public partial class LogfileViewModel : ObservableObject
     /// <summary>
     /// Gets or sets a value indicating whether this log represents the current active logfile.
     /// </summary>
-    public bool IsLatestLogfile { get => field; set => SetProperty(ref field, value); }
+    public bool IsLatestLogfile { get => _isLatestLogfile; set => SetProperty(ref _isLatestLogfile, value); }
 
     private void UploadLogfileExecute()
     {

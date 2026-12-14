@@ -72,8 +72,8 @@
                        Padding="8"
                        HorizontalTextAlignment="Center"
                        Foreground="{StaticResource DangerColor}">
-                This version of Jellyfin-for-xbox will soon be deprecated. <LineBreak />
-                Please update the Jellyfin Server to 10.11 when it's released. <LineBreak />
+                This version of Heplflix for Xbox requires a current server. <LineBreak />
+                Please update the Heplflix server to continue. <LineBreak />
                 Shortly after the official 10.11 release the next version of this client will not be compatible.
             </TextBlock>
         </Border>

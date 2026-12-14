@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("jellyfin-uwp")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("Heplflix for Xbox")]
+[assembly: AssemblyDescription("Heplflix streaming client for Xbox")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("jellyfin-uwp")]
-[assembly: AssemblyCopyright("Copyright ©  2019")]
+[assembly: AssemblyCompany("Heplflix Entertainment Group")]
+[assembly: AssemblyProduct("Heplflix for Xbox")]
+[assembly: AssemblyCopyright("Copyright © 2026 Heplflix Entertainment Group and contributors")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App.Name" xml:space="preserve">
-    <value>Jellyfin-For-Xbox</value>
+    <value>Heplflix for Xbox</value>
   </data>
   <data name="Common.Abort" xml:space="preserve">
     <value>Abort</value>
@@ -153,7 +153,7 @@ You might encounter bugs when running on a PC.</value>
     <value>Connect</value>
   </data>
   <data name="OnBoarding.ConnectTo.Text" xml:space="preserve">
-    <value>Connect to Jellyfin Server.</value>
+    <value>Connect to Heplflix.</value>
   </data>
   <data name="OnBoarding.ServerDiscovery.Empty.Text" xml:space="preserve">
     <value>No local servers found.</value>
@@ -168,7 +168,7 @@ You might encounter bugs when running on a PC.</value>
     <value>Attempted to connect to:</value>
   </data>
   <data name="OnBoarding.ServerUri.Placeholder" xml:space="preserve">
-    <value>ex: 192.168.1.100:8096 or demo.jellyfin.org</value>
+    <value>https://watch.heplflix.net</value>
   </data>
   <data name="ServerLookupValidation.Error.Fallback.Text" xml:space="preserve">
     <value>Unknown error validating server response.</value>
@@ -177,7 +177,7 @@ You might encounter bugs when running on a PC.</value>
     <value>Exception parsing server response: {0}</value>
   </data>
   <data name="ServerLookupValidation.Error.NoServerDetected.Text" xml:space="preserve">
-    <value>It does not seem that the requested Url runs a Jellyfin server.</value>
+    <value>The requested address does not appear to be a compatible Heplflix server.</value>
   </data>
   <data name="ServerLookupValidation.Error.ProductName.Text" xml:space="preserve">
     <value>ProductName '{0}' does not match expected '{1}'.</value>
@@ -198,7 +198,7 @@ You might encounter bugs when running on a PC.</value>
     <value>Error while uploading the current logfile. Please try again.</value>
   </data>
   <data name="Settings.UploadLogfile.Success.Text" xml:space="preserve">
-    <value>The current logfile has been uploaded to your Jellyfin server.</value>
+    <value>The current logfile has been uploaded to your Heplflix server.</value>
   </data>
   <data name="Settings.Values.AutoRefresh.Text" xml:space="preserve">
     <value>Set the display refresh rate to the media refresh rate</value>
@@ -232,18 +232,16 @@ You might encounter bugs when running on a PC.</value>
 {0}</value>
   </data>
   <data name="WebView.Error.ValidationFailed.Text" xml:space="preserve">
-    <value>The Jellyfin server {0}  is currently not available: 
-
- {1}</value>
+    <value>The Heplflix server {0} is currently not available: {1}</value>
   </data>
   <data name="CultureSelector.Selector.Header.Text" xml:space="preserve">
     <value>Language: </value>
   </data>
   <data name="OnBoarding.VersionHeader.Text" xml:space="preserve">
-    <value>Jellyfin for Xbox App Version:</value>
+    <value>Heplflix for Xbox App Version:</value>
   </data>
   <data name="OnBoarding.TitleHeader.Text" xml:space="preserve">
-    <value>Welcome to Jellyfin</value>
+    <value>Welcome to Heplflix</value>
   </data>
   <data name="Settings.Version.Text" xml:space="preserve">
     <value>Version</value>
