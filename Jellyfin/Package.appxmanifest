@@ -10,7 +10,7 @@
   <Identity
     Name="Heplflix.Xbox"
     Publisher="CN=Heplflix Entertainment Group"
-    Version="0.2.9.0" />
+    Version="0.3.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="937c0b5e-fd4f-4059-bb35-5f17a6af72ea" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
