@@ -1290,6 +1290,79 @@ if (false) (() => {
             height: auto !important;
         }
 
+        body.heplflix-xbox-library .headerTabs,
+        body.heplflix-xbox-library .emby-tabs-slider {
+            display: flex !important;
+            gap: 16px !important;
+            padding: 8px 48px 14px !important;
+            overflow-x: auto !important;
+            background: var(--heplflix-bg) !important;
+        }
+        body.heplflix-xbox-library .emby-tab-button {
+            min-height: 56px !important;
+            padding: 0 26px !important;
+            border: 4px solid transparent !important;
+            border-radius: 30px !important;
+            background: #1c1b20 !important;
+            color: #ded9e3 !important;
+            font-size: 23px !important;
+            font-weight: 650 !important;
+            text-transform: none !important;
+        }
+        body.heplflix-xbox-library .emby-tab-button-active {
+            color: #fff !important;
+            background: linear-gradient(135deg, #7130a8, #a855f7) !important;
+        }
+        body.heplflix-xbox-library .emby-tab-button:focus,
+        body.heplflix-xbox-library .emby-tab-button[data-isfocused='true'] {
+            border-color: var(--heplflix-purple) !important;
+            color: #fff !important;
+            background: var(--heplflix-focus) !important;
+        }
+        body.heplflix-xbox-home .libraryPage {
+            box-sizing: border-box !important;
+            width: auto !important;
+            max-width: none !important;
+            min-height: 100vh !important;
+            margin: 0 !important;
+            padding: calc(var(--heplflix-topbar) + 20px) 48px 80px calc(var(--heplflix-sidebar) + 68px) !important;
+            background: var(--heplflix-bg) !important;
+        }
+        body.heplflix-xbox-home .libraryPage .sectionTitle,
+        body.heplflix-xbox-home .libraryPage .pageTitle {
+            color: #fff !important;
+            font-size: 36px !important;
+            font-weight: 700 !important;
+            text-transform: none !important;
+        }
+        body.heplflix-xbox-home .libraryPage .itemsContainer.vertical-wrap {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important;
+            align-items: start !important;
+            gap: 36px 24px !important;
+            padding: 18px 0 50px !important;
+        }
+        body.heplflix-xbox-home .libraryPage .itemsContainer.vertical-wrap > .card {
+            width: 100% !important;
+            max-width: 245px !important;
+            margin: 0 !important;
+            border-radius: 13px !important;
+        }
+        body.heplflix-xbox-home .libraryPage .cardImageContainer,
+        body.heplflix-xbox-home .libraryPage .cardContent { border-radius: 13px !important; }
+        body.heplflix-xbox-home .libraryPage .card:focus,
+        body.heplflix-xbox-home .libraryPage .card[data-isfocused='true'] {
+            outline: none !important;
+            transform: scale(1.035) !important;
+        }
+        body.heplflix-xbox-home .libraryPage .card:focus .cardImageContainer,
+        body.heplflix-xbox-home .libraryPage .card[data-isfocused='true'] .cardImageContainer {
+            outline: 7px solid var(--heplflix-purple) !important;
+            outline-offset: -2px !important;
+        }
+        body.heplflix-xbox-home .libraryPage .cardText { color: #fff !important; font-size: 23px !important; }
+        body.heplflix-xbox-home .libraryPage .cardText-secondary { color: var(--heplflix-muted) !important; font-size: 20px !important; }
+
         @media (max-width: 1500px) {
             :root { --heplflix-sidebar: 270px; }
             body.heplflix-xbox-home .homePage .sections,
@@ -1525,13 +1598,15 @@ if (false) (() => {
     function updateHomeSkin() {
         updatePending = false;
         const home = [...document.querySelectorAll('.homePage')].find(visible);
-        const active = Boolean(home);
+        const library = [...document.querySelectorAll('.libraryPage')].find(visible);
+        const active = Boolean(home || library);
         if (document.body.classList.contains('heplflix-xbox-home') !== active) {
             document.body.classList.toggle('heplflix-xbox-home', active);
         }
-        if (!home) return;
-
+        document.body.classList.toggle('heplflix-xbox-library', Boolean(library));
         markSettingsButton();
+
+        if (!home) return;
 
         for (const section of home.querySelectorAll('.verticalSection')) {
             const title = normalize(section.querySelector('.sectionTitle, .sectionTitleTextButton, h2')?.textContent);
