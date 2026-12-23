@@ -1360,6 +1360,19 @@ if (false) (() => {
             outline: 7px solid var(--heplflix-purple) !important;
             outline-offset: -2px !important;
         }
+        body.heplflix-xbox-home .libraryPage :is(.listPaging, .alphaPicker) {
+            background: #19161e;
+            border: 1px solid #3b2c49;
+            border-radius: 8px;
+            color: #f4f1f6;
+        }
+
+        body.heplflix-xbox-home .libraryPage :is(.listPaging, .alphaPicker, .emby-tabs-slider) :is(button, a):focus {
+            outline: 2px solid var(--heplflix-purple);
+            outline-offset: -2px;
+            background-color: #352044;
+        }
+
         body.heplflix-xbox-home .libraryPage .cardText { color: #fff !important; font-size: 23px !important; }
         body.heplflix-xbox-home .libraryPage .cardText-secondary { color: var(--heplflix-muted) !important; font-size: 20px !important; }
 
