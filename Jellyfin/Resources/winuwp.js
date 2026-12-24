@@ -1093,6 +1093,22 @@ if (false) (() => {
             min-height: var(--heplflix-topbar) !important;
             align-items: center !important;
         }
+        body.heplflix-xbox-home .page.heplflix-browse-page {
+            box-sizing: border-box !important;
+            width: auto !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: calc(var(--heplflix-topbar) + 20px) 48px 70px calc(var(--heplflix-sidebar) + 24px) !important;
+            scroll-padding-top: calc(var(--heplflix-topbar) + 18px);
+        }
+        body.heplflix-xbox-home.heplflix-xbox-library .page.heplflix-browse-page {
+            padding-top: calc(var(--heplflix-topbar) + 82px) !important;
+        }
+        body.heplflix-xbox-home .skinHeader .headerTabs { padding-left: var(--heplflix-sidebar) !important; }
+        body.heplflix-xbox-home :is(.skinHeader, .mainDrawer, .page) :is(button, a, [role="button"]):is(:focus-visible, [data-isfocused="true"]) {
+            outline: 4px solid #c084fc !important;
+            outline-offset: -4px !important;
+        }
         body.heplflix-xbox-home .headerTabs,
         body.heplflix-xbox-home .emby-tabs-slider {
             display: none !important;
@@ -1415,7 +1431,7 @@ if (false) (() => {
 
     function directionalControl(element) {
         if (!element?.closest) return null;
-        return element.closest('.card, .navMenuOption, .skinHeader .headerButton');
+        return element.closest('.card, .navMenuOption, .skinHeader .headerButton, .emby-tab-button, .heplflix-browse-page button');
     }
 
     function currentDirectionalControl(event) {
@@ -1441,9 +1457,11 @@ if (false) (() => {
         const rows = [];
         for (const card of visibleCards(home)) {
             const container = card.closest('.itemsContainer') || card.parentElement;
-            let row = rows.find(entry => entry.container === container);
+            const grid = container.classList.contains('vertical-wrap');
+            const top = card.getBoundingClientRect().top;
+            let row = rows.find(entry => entry.container === container && (!grid || Math.abs(entry.top - top) < 25));
             if (!row) {
-                row = { container, cards: [] };
+                row = { container, top, cards: [] };
                 rows.push(row);
             }
             row.cards.push(card);
@@ -1515,8 +1533,9 @@ if (false) (() => {
             }
             if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Back', 'SearchShortcut'].includes(key)) return;
 
-            const home = [...document.querySelectorAll('.homePage')].find(visible);
+            const home = [...document.querySelectorAll('.homePage, .heplflix-browse-page')].find(visible);
             if (!home) return;
+            if (event.target?.closest?.('input, textarea, select, [contenteditable="true"], .dialog')) return;
 
             const active = currentDirectionalControl(event);
             const card = active?.closest?.('.card');
@@ -1612,7 +1631,12 @@ if (false) (() => {
         updatePending = false;
         const home = [...document.querySelectorAll('.homePage')].find(visible);
         const library = [...document.querySelectorAll('.libraryPage')].find(visible);
-        const active = Boolean(home || library);
+        const page = [...document.querySelectorAll('.page')].find(visible);
+        const playback = [...document.querySelectorAll('.videoPlayerContainer, .videoOsdPage')].some(visible);
+        const browsing = Boolean(document.querySelector('.mainDrawer .navMenuOption') && page &&
+            !page.matches('.loginPage, .startupPage, #loginPage, #selectServerPage') && !playback);
+        page?.classList.toggle('heplflix-browse-page', browsing && !home);
+        const active = browsing || (Boolean(home || library) && !playback);
         if (document.body.classList.contains('heplflix-xbox-home') !== active) {
             document.body.classList.toggle('heplflix-xbox-home', active);
         }
