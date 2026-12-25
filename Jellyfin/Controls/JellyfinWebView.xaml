@@ -48,12 +48,7 @@
                               VerticalAlignment="Stretch"
                               Content="{Binding WebView, UpdateSourceTrigger=PropertyChanged}" />
 
-            <!-- WebView2 is created programatically otherwise it won't gain focus -->
-            <Grid Grid.Row="0"
-                  Background="{StaticResource OverlayColorBG}"
-                  Visibility="{Binding IsInProgress, Converter={StaticResource BooleanVisibilityConverter}}">
-                <ProgressRing Width="250" Height="250" IsActive="True" Visibility="Visible" />
-            </Grid>
+            <!-- The web client renders the loading indicator for this view. -->
         </Grid>
 
         <Border
